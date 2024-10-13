@@ -2,10 +2,10 @@
 
 > https://subhamagarwal-portfolio.netlify.app/
 
-![GitHub stars](https://img.shields.io/github/stars/2510subham/subhamagarwal.github.io) 
-![GitHub forks](https://img.shields.io/github/forks/2510subham/subhamagarwal.github.io)
-[![Maintenance](https://img.shields.io/badge/maintained-yes-green.svg)](https://github.com/2510subham/subhamagarwal.github.io/commits/master)
-[![Website shields.io](https://img.shields.io/badge/website-up-yellow)](http://subhamagarwal.github.io/)
+![GitHub stars](https://img.shields.io/github/stars/2510subham/portfolio) 
+![GitHub forks](https://img.shields.io/github/forks/2510subham/portfolio)
+[![Maintenance](https://img.shields.io/badge/maintained-yes-green.svg)](https://github.com/2510subham/portfolio/commits/master)
+[![Website shields.io](https://img.shields.io/badge/website-up-yellow)](https://subhamagarwal-portfolio.netlify.app/)
 [![Ask Me Anything !](https://img.shields.io/badge/ask%20me-linkedin-1abc9c.svg)](https://www.linkedin.com/in/subham-agarwal-7553651a1/)
 [![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://badges.mit-license.org)
 
