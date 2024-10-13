@@ -1,6 +1,6 @@
 # Personal Portfolio ⚡️ 
 
-> [https://subhamagarwal.github.io](https://subhamagarwal-portfolio.netlify.app/)
+> (https://subhamagarwal-portfolio.netlify.app/)
 
 ![GitHub stars](https://img.shields.io/github/stars/2510subham/subhamagarwal.github.io) 
 ![GitHub forks](https://img.shields.io/github/forks/2510subham/subhamagarwal.github.io)
