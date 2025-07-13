@@ -22,7 +22,7 @@ const Projects: React.FC = () => {
       title: "Reactube",
       description:
         "Reactube built is a web application that emulates the functionality and design of YouTube.Reactube web app offers search functionality and video playback, mimicking the core features of YouTube.",
-      image: "/src/assets/reactube.png",
+      image: "/reactube.png",
       technologies: ["React", "Typescript", "CSS", "Material-UI"],
       liveUrl: "https://bejewelled-bublanina-466589.netlify.app/",
       githubUrl: "https://github.com/2510subham/Reactube",
@@ -32,7 +32,7 @@ const Projects: React.FC = () => {
       title: "Tour Management Site",
       description:
         "A comprehensive tour travel website that allows users to browse and book travel experiences",
-      image: "/src/assets/tour.png",
+      image: "/tour.png",
       technologies: ["React", "TypeScript", "Nodejs", "Express.js", "MongoDB"],
       liveUrl: "https://nimble-taiyaki-c79aa7.netlify.app",
       githubUrl: "https://github.com/2510subham/Tour-fullStack",
