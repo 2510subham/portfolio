@@ -211,22 +211,3 @@ While this is a personal portfolio, suggestions and improvements are welcome:
 ⭐ **Star this repository if you found it helpful!**
 
 Built with ❤️ by [Subham Agarwal](https://github.com/2510subham)
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
