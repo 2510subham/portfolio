@@ -201,10 +201,10 @@ While this is a personal portfolio, suggestions and improvements are welcome:
 ## 📧 Contact
 
 **Subham Agarwal**
-- Portfolio: [https://2510subham.github.io/subhamagarwal.github.io/](https://2510subham.github.io/subhamagarwal.github.io/)
-- LinkedIn: [Your LinkedIn Profile](https://linkedin.com/in/yourprofile)
+- Portfolio: (https://2510subham.github.io/subhamagarwal.github.io/)
+- LinkedIn: https://www.linkedin.com/in/subham-agarwal-7553651a1
 - GitHub: [2510subham](https://github.com/2510subham)
-- Email: your.email@example.com
+- Email: subhamagarwal400@gmail.com
 
 ---
 
