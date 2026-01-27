@@ -7,7 +7,7 @@ import {
   CardContent,
   Chip,
   useTheme,
-  Grid2 as Grid,
+  Grid,
 } from "@mui/material";
 import { Code, Brush, Speed, Security } from "@mui/icons-material";
 

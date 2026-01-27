@@ -9,8 +9,8 @@ import {
   Alert,
   Snackbar,
   useTheme,
+  Grid,
 } from "@mui/material";
-import Grid from "@mui/material/Grid2";
 import {
   Email,
   Phone,
@@ -246,8 +246,7 @@ const Contact: React.FC = () => {
           }}
         >
           <Typography variant="body2" color="text.secondary">
-            © {new Date().getFullYear()} Subham Agarwal. Built with React,
-            TypeScript, and Material-UI.
+            © {new Date().getFullYear()} Subham Agarwal.
           </Typography>
         </Box>
       </Container>

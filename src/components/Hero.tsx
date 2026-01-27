@@ -4,7 +4,6 @@ import {
   Container,
   Typography,
   Button,
-  Grid,
   Avatar,
   Chip,
   useTheme,
@@ -76,8 +75,15 @@ const Hero: React.FC = () => {
         maxWidth="xl"
         sx={{ position: "relative", zIndex: 1, px: { xs: 2, sm: 3, md: 4 } }}
       >
-        <Grid container spacing={4} alignItems="center">
-          <Grid item xs={12} md={6}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            gap: 4,
+            alignItems: "center",
+          }}
+        >
+          <Box sx={{ flex: "1 1 50%" }}>
             <Box
               sx={{
                 animation: `${fadeInUp} 1s ease-out`,
@@ -140,7 +146,7 @@ const Hero: React.FC = () => {
                     fontSize: "1.1rem",
                     fontWeight: 600,
                   }}
-                  href="https://drive.google.com/file/d/10GDAS2s8fjujZ3g1FEwVCrLq0VuDb8EB/view" // Replace with your actual CV path
+                  href="https://drive.google.com/file/d/1Weqxz8CHCivilnN6XheT8cyV872Di95n/view" // Replace with your actual CV path
                   target="_blank"
                 >
                   Download CV
@@ -190,9 +196,9 @@ const Hero: React.FC = () => {
                 </Button>
               </Box>
             </Box>
-          </Grid>
+          </Box>
 
-          <Grid item xs={12} md={6}>
+          <Box sx={{ flex: "1 1 50%" }}>
             <Box
               sx={{
                 display: "flex",
@@ -212,8 +218,8 @@ const Hero: React.FC = () => {
                 }}
               />
             </Box>
-          </Grid>
-        </Grid>
+          </Box>
+        </Box>
       </Container>
     </Box>
   );
