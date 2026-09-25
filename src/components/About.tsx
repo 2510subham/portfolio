@@ -42,7 +42,7 @@ const About: React.FC = () => {
   ];
 
   const personalStats = [
-    { label: "Years of Experience", value: "1.5+" },
+    { label: "Years of Experience", value: "2+" },
     { label: "Projects Completed", value: "5+" },
     { label: "Happy Clients", value: "10+" },
     { label: "Technologies Mastered", value: "10+" },
@@ -88,7 +88,7 @@ const About: React.FC = () => {
               My Story
             </Typography>
             <Typography variant="body1" sx={{ mb: 3, lineHeight: 1.8 }}>
-              I'm a passionate full-stack developer with over 1.5 years of
+              I'm a passionate full-stack developer with over 2 years of
               experience creating digital solutions that make a difference. My
               journey began with a curiosity about how websites work, which
               quickly evolved into a deep love for coding and problem-solving.

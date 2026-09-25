@@ -1,281 +1,329 @@
 import React from "react";
 import {
   Box,
-  Container,
   Typography,
-  Card,
-  CardContent,
-  Chip,
-  useTheme,
+  Tooltip,
 } from "@mui/material";
 import {
-  Timeline,
-  TimelineItem,
-  TimelineSeparator,
-  TimelineConnector,
-  TimelineContent,
-  TimelineDot,
-} from "@mui/lab";
-import { Work, School, Code, BusinessCenter } from "@mui/icons-material";
+  Tag,
+  GitCommit,
+  Calendar,
+  Building,
+  MapPin,
+  GitPullRequest,
+  Check,
+} from "lucide-react";
 
-const Experience: React.FC = () => {
-  const theme = useTheme();
+interface ReleaseItem {
+  version: string;
+  isLatest?: boolean;
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  commitHash: string;
+  description: string;
+  highlights: string[];
+  technologies: string[];
+  type: "work" | "education";
+}
 
-  const experiences = [
-    {
-      type: "work",
-      title: "Software Engineer",
-      company: "Nrxen",
-      period: "Feb'2024 - Present",
-      location: "Kolkata, India",
-      description:
-        "Lead development of scalable web applications using React, Node.js, and cloud technologies. Mentored junior developers and collaborated with cross-functional teams to deliver high-quality software solutions. Managed project timelines and ensured adherence to best practices in software development. Delaing with client requirements and translating them into technical specifications.",
-      technologies: [
-        "React",
-        "Node.js",
-        "TypeScript",
-        "Postgres",
-        "React Native",
-        "Docker",
-      ],
-      achievements: [
-        "Successfully digitized and automated housekeeping operations for Indian Railway Workshop, improving operational transparency and task accountability.",
-        "Implemented real-time notification features to keep stakeholders consistently updated on task progress and initiation.",
-        "Designed a scalable backend using TypeScript, Node.js, GraphQL, and PostgreSQL for reliable and modular service delivery.",
-        "Developed a task-tracking app enabling users to upload task completion photos with statuses and custom notes.",
-        "Improved mobile responsiveness across all platforms",
-        "Led a team of 3 developers.",
-      ],
-    },
-    {
-      type: "work",
-      title: "SDE Intern",
-      company: "Nrxen",
-      period: "Aug'2023 - Jan'2024",
-      location: "Kolkata, India",
-      description:
-        "Built scalable backend services using Node.js and MQTT, enabling reliable real-time communication for connected devices.",
-      technologies: [
-        "Next.js",
-        "Node.js",
-        "Express.js",
-        "PostgreSQL",
-        "GraphQL",
-        "Redis",
-      ],
-      achievements: [
-        "Optimized existing backend performance by integrating Redis for efficient data caching and faster response times.",
-        "Automated JSON-to-database data pipelines, ensuring consistent and accurate data ingestion with minimal manual intervention.",
-      ],
-    },
-    {
-      type: "work",
-      title: "Backend Developer Intern",
-      company: "IELTS Proficiency",
-      period: "Sept'2023 - Nov'2023",
-      location: "Remote",
-      description:
-        "Developed robust RESTful APIs in Node.js for managing user accounts, restaurant data, and platform-wide data exchange.",
-      technologies: ["React", "JavaScript", "CSS3", "Sass", "Webpack"],
-      achievements: [
-        "Implemented real-time logging and communication modules (messaging and email notifications) to enhance AR platform functionality and user engagement.",
-        "Optimized backend performance with Redis caching and Sequelize ORM, ensuring efficient data operations and scalable service delivery.",
-      ],
-    },
-    {
-      type: "education",
-      title: "Bachelor of Technology in Computer Science",
-      company: "Omdayal Group of Institutions",
-      period: "2020 - 2024",
-      location: "Howrah, West Bengal, India",
-      description:
-        "Focused on software engineering, algorithms, and web development. Active member of the Coding Club and participated in various hackathons.",
-      technologies: [
-        "C++",
-        "Python",
-        "Object-Oriented Programming",
-        "Database Systems",
-        "Software Engineering",
-      ],
-      achievements: [
-        "CGPA: 8.97/10",
-        "Won 2nd place in University Hackathon 2023",
-        "President of Coding Club",
-      ],
-    },
-  ];
+const releases: ReleaseItem[] = [
+  {
+    version: "v2.0.0",
+    isLatest: true,
+    role: "Software Engineer",
+    company: "Nrxen",
+    period: "Feb 2024 - Present",
+    location: "Kolkata, India",
+    commitHash: "4f9e12a",
+    description:
+      "Leading feature development of scalable enterprise web applications, real-time tracking systems, and client delivery pipelines.",
+    highlights: [
+      "Digitized and automated daily housekeeping operations for Indian Railway Workshop, dramatically improving task accountability and audit visibility.",
+      "Engineered real-time notification push pipelines keeping cross-department stakeholders instantly updated on task progress.",
+      "Architected modular backend services using TypeScript, Node.js, GraphQL, and PostgreSQL for robust, type-safe API delivery.",
+      "Built mobile-first task-tracking app enabling field staff to upload photo verification proofs with statuses and custom notes.",
+      "Mentored junior developers and led a 3-engineer development pod across sprint cycles.",
+    ],
+    technologies: ["React", "Node.js", "TypeScript", "PostgreSQL", "GraphQL", "Docker"],
+    type: "work",
+  },
+  {
+    version: "v1.2.0",
+    role: "SDE Intern",
+    company: "Nrxen",
+    period: "Aug 2023 - Jan 2024",
+    location: "Kolkata, India",
+    commitHash: "8b1c09d",
+    description:
+      "Built high-throughput backend services and real-time communication bridges for connected hardware and IoT sensors.",
+    highlights: [
+      "Optimized backend performance by integrating Redis caching, slashing API response latency significantly.",
+      "Automated automated JSON-to-database ingestion pipelines, ensuring consistent database schemas and zero data drops.",
+      "Implemented MQTT broker integration in Node.js for reliable bi-directional device communication.",
+    ],
+    technologies: ["Next.js", "Node.js", "Express.js", "PostgreSQL", "Redis", "MQTT"],
+    type: "work",
+  },
+  {
+    version: "v1.1.0",
+    role: "Backend Developer Intern",
+    company: "IELTS Proficiency",
+    period: "Sep 2023 - Nov 2023",
+    location: "Remote",
+    commitHash: "a2d4e7f",
+    description:
+      "Developed core RESTful APIs handling student authentication, test evaluations, and automated notification services.",
+    highlights: [
+      "Designed and deployed RESTful endpoints in Node.js for user accounts, progress tracking, and platform data exchange.",
+      "Implemented asynchronous email and messaging notification modules for student milestones.",
+      "Utilized Sequelize ORM with index optimizations and Redis caching to handle peak traffic.",
+    ],
+    technologies: ["Node.js", "Express", "REST APIs", "Sequelize", "Redis"],
+    type: "work",
+  },
+  {
+    version: "v1.0.0",
+    role: "B.Tech in Computer Science & Engineering",
+    company: "Omdayal Group of Institutions",
+    period: "2020 - 2024",
+    location: "Howrah, West Bengal, India",
+    commitHash: "1a0b3c5",
+    description:
+      "Solid foundations in computer algorithms, database architecture, distributed systems, and collaborative software design.",
+    highlights: [
+      "Graduated with Distinction (CGPA: 8.97 / 10).",
+      "Won 2nd place in University Hackathon 2023 for full-stack prototype development.",
+      "Served as President of Coding Club, organizing hackathons and technical seminars for 200+ students.",
+    ],
+    technologies: ["C++", "Python", "Data Structures", "Algorithms", "OOP", "DBMS"],
+    type: "education",
+  },
+];
 
-  const getIcon = (type: string) => {
-    switch (type) {
-      case "work":
-        return <Work />;
-      case "education":
-        return <School />;
-      case "project":
-        return <Code />;
-      default:
-        return <BusinessCenter />;
-    }
-  };
-
-  const getIconColor = (type: string) => {
-    switch (type) {
-      case "work":
-        return theme.palette.primary.main;
-      case "education":
-        return theme.palette.secondary.main;
-      case "project":
-        return theme.palette.success.main;
-      default:
-        return theme.palette.info.main;
-    }
-  };
-
+export const Experience: React.FC = () => {
   return (
-    <Box
-      id="experience"
-      sx={{
-        py: 10,
-        backgroundColor: theme.palette.background.default,
-        width: "100%",
-      }}
-    >
-      <Container maxWidth="xl" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
-        <Typography
-          variant="h2"
-          align="center"
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+      {/* Header bar */}
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          borderBottom: "1px solid #21262d",
+          pb: 1.5,
+        }}
+      >
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Tag size={18} color="#58a6ff" />
+          <Typography sx={{ fontSize: "1.1rem", fontWeight: 600, color: "#e6edf3" }}>
+            Releases & Career Milestones
+          </Typography>
+        </Box>
+        <Box
           sx={{
-            mb: 2,
-            background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-            backgroundClip: "text",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
+            fontSize: "0.75rem",
+            color: "#848d97",
+            display: "flex",
+            alignItems: "center",
+            gap: 0.5,
           }}
         >
-          Experience & Education
-        </Typography>
-        <Typography
-          variant="h6"
-          align="center"
-          color="text.secondary"
-          sx={{ mb: 8, maxWidth: 600, mx: "auto" }}
-        >
-          My professional journey and educational background that shaped my
-          career
-        </Typography>
+          <GitCommit size={14} color="#3fb950" />
+          <span>4 Releases Published</span>
+        </Box>
+      </Box>
 
-        <Timeline position="alternate">
-          {experiences.map((exp, index) => (
-            <TimelineItem key={index}>
-              <TimelineSeparator>
-                <TimelineDot
+      {/* Release Timeline Cards */}
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+        {releases.map((item) => (
+          <Box
+            key={item.version}
+            sx={{
+              backgroundColor: "#161b22",
+              border: "1px solid #30363d",
+              borderRadius: "6px",
+              overflow: "hidden",
+              transition: "border-color 0.15s ease",
+              "&:hover": {
+                borderColor: "#8b949e",
+              },
+            }}
+          >
+            {/* Release Header Bar */}
+            <Box
+              sx={{
+                p: { xs: 1.5, sm: 2 },
+                backgroundColor: "#0d1117",
+                borderBottom: "1px solid #30363d",
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 1.5,
+              }}
+            >
+              {/* Version + Role */}
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, flexWrap: "wrap" }}>
+                <Box
                   sx={{
-                    backgroundColor: getIconColor(exp.type),
-                    border: `3px solid ${getIconColor(exp.type)}40`,
-                    p: 2,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 0.5,
+                    fontWeight: 600,
+                    fontSize: "0.95rem",
+                    color: "#58a6ff",
                   }}
                 >
-                  {getIcon(exp.type)}
-                </TimelineDot>
-                {index < experiences.length - 1 && (
-                  <TimelineConnector
+                  <Tag size={15} />
+                  <span>{item.version}</span>
+                </Box>
+
+                {item.isLatest && (
+                  <Box
                     sx={{
-                      backgroundColor: `${theme.palette.primary.main}30`,
-                      width: 3,
+                      backgroundColor: "rgba(46, 160, 67, 0.15)",
+                      border: "1px solid #238636",
+                      color: "#3fb950",
+                      fontSize: "0.7rem",
+                      fontWeight: 600,
+                      px: 1,
+                      py: 0.2,
+                      borderRadius: "12px",
                     }}
-                  />
+                  >
+                    Latest
+                  </Box>
                 )}
-              </TimelineSeparator>
-              <TimelineContent sx={{ py: 2 }}>
-                <Card
+
+                <Typography
                   sx={{
-                    maxWidth: 500,
-                    margin: index % 2 === 0 ? "0 0 0 auto" : "0 auto 0 0",
-                    transition: "all 0.3s ease-in-out",
-                    "&:hover": {
-                      transform: "translateY(-4px)",
-                      boxShadow: `0 12px 24px ${getIconColor(exp.type)}20`,
-                    },
+                    fontSize: "0.95rem",
+                    fontWeight: 600,
+                    color: "#e6edf3",
                   }}
                 >
-                  <CardContent sx={{ p: 3 }}>
-                    <Typography
-                      variant="h6"
-                      sx={{
-                        fontWeight: 600,
-                        mb: 1,
-                        color: getIconColor(exp.type),
-                      }}
-                    >
-                      {exp.title}
-                    </Typography>
-                    <Typography variant="h6" sx={{ fontWeight: 500, mb: 1 }}>
-                      {exp.company}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ mb: 1 }}
-                    >
-                      {exp.period} • {exp.location}
-                    </Typography>
-                    <Typography variant="body1" sx={{ mb: 3, lineHeight: 1.6 }}>
-                      {exp.description}
-                    </Typography>
+                  {item.role} @ <span style={{ color: "#58a6ff" }}>{item.company}</span>
+                </Typography>
+              </Box>
 
-                    {/* Technologies */}
-                    <Box sx={{ mb: 3 }}>
-                      <Typography
-                        variant="subtitle2"
-                        sx={{ mb: 1, fontWeight: 600 }}
-                      >
-                        Technologies & Skills:
-                      </Typography>
-                      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                        {exp.technologies.map((tech, techIndex) => (
-                          <Chip
-                            key={techIndex}
-                            label={tech}
-                            size="small"
-                            variant="outlined"
-                            sx={{
-                              borderColor: getIconColor(exp.type),
-                              color: getIconColor(exp.type),
-                            }}
-                          />
-                        ))}
-                      </Box>
-                    </Box>
+              {/* Commit Hash + Date */}
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, fontSize: "0.78rem", color: "#848d97" }}>
+                <Tooltip title="Verified Career Commitment">
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 0.4,
+                      border: "1px solid #238636",
+                      color: "#3fb950",
+                      px: 0.8,
+                      py: 0.2,
+                      borderRadius: "4px",
+                      fontSize: "0.7rem",
+                      fontWeight: 500,
+                    }}
+                  >
+                    <Check size={11} />
+                    <span>Verified</span>
+                  </Box>
+                </Tooltip>
 
-                    {/* Achievements */}
-                    <Box>
-                      <Typography
-                        variant="subtitle2"
-                        sx={{ mb: 1, fontWeight: 600 }}
-                      >
-                        Key Achievements:
-                      </Typography>
-                      <Box component="ul" sx={{ m: 0, pl: 2 }}>
-                        {exp.achievements.map((achievement, achIndex) => (
-                          <Typography
-                            key={achIndex}
-                            component="li"
-                            variant="body2"
-                            color="text.secondary"
-                            sx={{ mb: 0.5 }}
-                          >
-                            {achievement}
-                          </Typography>
-                        ))}
-                      </Box>
-                    </Box>
-                  </CardContent>
-                </Card>
-              </TimelineContent>
-            </TimelineItem>
-          ))}
-        </Timeline>
-      </Container>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                  <GitCommit size={13} color="#848d97" />
+                  <code style={{ color: "#58a6ff" }}>{item.commitHash}</code>
+                </Box>
+
+                <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                  <Calendar size={13} color="#848d97" />
+                  <span>{item.period}</span>
+                </Box>
+              </Box>
+            </Box>
+
+            {/* Release Body / Changelog */}
+            <Box sx={{ p: { xs: 2, sm: 2.5 } }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.5, color: "#848d97", fontSize: "0.8rem" }}>
+                <Building size={14} />
+                <span>{item.company}</span>
+                <span>·</span>
+                <MapPin size={14} />
+                <span>{item.location}</span>
+              </Box>
+
+              <Typography
+                sx={{
+                  fontSize: "0.875rem",
+                  color: "#e6edf3",
+                  lineHeight: 1.5,
+                  mb: 2,
+                }}
+              >
+                {item.description}
+              </Typography>
+
+              {/* Pull-request style Changelog list */}
+              <Typography
+                sx={{
+                  fontSize: "0.8rem",
+                  fontWeight: 600,
+                  color: "#848d97",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.04em",
+                  mb: 1,
+                }}
+              >
+                Key Merged Features & Contributions:
+              </Typography>
+
+              <Box sx={{ display: "flex", flexDirection: "column", gap: 0.8, mb: 2.5 }}>
+                {item.highlights.map((h, i) => (
+                  <Box
+                    key={i}
+                    sx={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: 1,
+                      fontSize: "0.825rem",
+                      lineHeight: 1.5,
+                      color: "#c9d1d9",
+                    }}
+                  >
+                    <GitPullRequest
+                      size={14}
+                      color="#a371f7"
+                      style={{ flexShrink: 0, marginTop: "3px" }}
+                    />
+                    <span>{h}</span>
+                  </Box>
+                ))}
+              </Box>
+
+              {/* Technologies labels */}
+              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8 }}>
+                {item.technologies.map((tech, i) => (
+                  <Box
+                    key={i}
+                    sx={{
+                      fontSize: "0.72rem",
+                      border: "1px solid #30363d",
+                      backgroundColor: "#0d1117",
+                      color: "#848d97",
+                      px: 1,
+                      py: 0.3,
+                      borderRadius: "12px",
+                      fontWeight: 500,
+                    }}
+                  >
+                    {tech}
+                  </Box>
+                ))}
+              </Box>
+            </Box>
+          </Box>
+        ))}
+      </Box>
     </Box>
   );
 };

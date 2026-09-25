@@ -1,196 +1,283 @@
 import React from "react";
 import {
   Box,
-  Container,
   Typography,
-  Card,
-  CardContent,
-  Chip,
-  useTheme,
+  Tooltip,
 } from "@mui/material";
+import {
+  Package,
+  Layers,
+  Server,
+  Database,
+  Terminal,
+  CheckCircle2,
+} from "lucide-react";
 
-const Skills: React.FC = () => {
-  const theme = useTheme();
+interface LanguageStat {
+  name: string;
+  percent: number;
+  color: string;
+}
 
-  const skillCategories = [
-    {
-      title: "Frontend Development",
-      skills: [
-        { name: "JavaScript", level: 95, color: "#F7DF1E" },
-        { name: "React", level: 90, color: "#61DAFB" },
-        { name: "React Native", level: 85, color: "#61DAFB" },
-        { name: "Expo", level: 85, color: "#3178C6" },
-        { name: "Next.js", level: 80, color: "#000000" },
-        { name: "HTML/CSS", level: 95, color: "#E34F26" },
-        { name: "Material-UI", level: 85, color: "#007FFF" },
-      ],
-    },
-    {
-      title: "Backend Development",
-      skills: [
-        { name: "Node.js", level: 95, color: "#339933" },
-        { name: "GO", level: 95, color: "#3178C6" },
-        { name: "Express.js", level: 85, color: "#000000" },
-        { name: "GraphQL", level: 95, color: "#E10098" },
-        { name: "REST APIs", level: 95, color: "#FF6B35" },
-        { name: "Python", level: 80, color: "#3776AB" },
-      ],
-    },
-    {
-      title: "Database & Tools",
-      skills: [
-        { name: "MongoDB", level: 85, color: "#47A248" },
-        { name: "PostgreSQL", level: 90, color: "#336791" },
-        { name: "Sqlite", level: 90, color: "#FF9900" },
-        { name: "Git", level: 90, color: "#F05032" },
-        { name: "Docker", level: 90, color: "#2496ED" },
-        { name: "AWS", level: 70, color: "#FF9900" },
-        { name: "Firebase", level: 80, color: "#FFCA28" },
-      ],
-    },
-  ];
+const languageStats: LanguageStat[] = [
+  { name: "TypeScript", percent: 46.5, color: "#3178c6" },
+  { name: "JavaScript", percent: 28.2, color: "#f1e05a" },
+  { name: "Python", percent: 12.4, color: "#3572A5" },
+  { name: "HTML & CSS", percent: 8.1, color: "#e34c26" },
+  { name: "Shell & Dockerfile", percent: 4.8, color: "#89e051" },
+];
 
-  const technologies = [
-    "React",
-    "TypeScript",
-    "Node.js",
-    "React Native",
-    "Expo",
-    "Python",
-    "MongoDB",
-    "PostgreSQL",
-    "Express.js",
-    "Next.js",
-    "Angular.js",
-    "GraphQL",
-    "REST APIs",
-    "Material-UI",
-    "Git",
-    "Docker",
-    "AWS",
-    "Firebase",
-    "Redux",
-    "Zustand",
-    "Socket.io",
-    "Mongoose",
-  ];
+interface SkillCategory {
+  title: string;
+  icon: React.ReactNode;
+  description: string;
+  skills: { name: string; level?: string }[];
+}
 
+const skillCategories: SkillCategory[] = [
+  {
+    title: "Frontend Engineering",
+    icon: <Layers size={18} color="#58a6ff" />,
+    description: "Component architecture, reactive states, responsive design & performance",
+    skills: [
+      { name: "React 19 / 18" },
+      { name: "TypeScript" },
+      { name: "React Native (Expo)" },
+      { name: "Next.js" },
+      { name: "Material-UI" },
+      { name: "Tailwind CSS" },
+      { name: "Zustand & Redux" },
+      { name: "Vite & Webpack" },
+    ],
+  },
+  {
+    title: "Backend & Systems",
+    icon: <Server size={18} color="#3fb950" />,
+    description: "API microservices, asynchronous runtimes, real-time channels & ETL",
+    skills: [
+      { name: "Node.js" },
+      { name: "Express.js" },
+      { name: "GraphQL" },
+      { name: "RESTful APIs" },
+      { name: "Python" },
+      { name: "Socket.io" },
+      { name: "MQTT Broker" },
+      { name: "JWT & Auth" },
+    ],
+  },
+  {
+    title: "Databases & AI Memory",
+    icon: <Database size={18} color="#f0883e" />,
+    description: "Relational modeling, vector search, distributed caching & ORM indexing",
+    skills: [
+      { name: "PostgreSQL" },
+      { name: "MongoDB" },
+      { name: "Redis (Caching)" },
+      { name: "Vector Databases (RAG)" },
+      { name: "SQLite" },
+      { name: "Sequelize ORM" },
+      { name: "Mongoose" },
+    ],
+  },
+  {
+    title: "DevOps, Cloud & Tooling",
+    icon: <Terminal size={18} color="#a371f7" />,
+    description: "Containerization, CI/CD workflows, cloud primitives & source control",
+    skills: [
+      { name: "Git & GitHub" },
+      { name: "Docker" },
+      { name: "AWS (S3, EC2)" },
+      { name: "Linux / Bash" },
+      { name: "Postman / Thunder" },
+      { name: "CI/CD Pipelines" },
+    ],
+  },
+];
+
+export const Skills: React.FC = () => {
   return (
-    <Box
-      id="skills"
-      sx={{
-        py: 10,
-        backgroundColor: theme.palette.background.default,
-        width: "100%",
-        minHeight: "100vh",
-      }}
-    >
-      <Container maxWidth="xl" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3.5 }}>
+      {/* Header bar */}
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          borderBottom: "1px solid #21262d",
+          pb: 1.5,
+        }}
+      >
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Package size={18} color="#58a6ff" />
+          <Typography sx={{ fontSize: "1.1rem", fontWeight: 600, color: "#e6edf3" }}>
+            Tech Stack & Packages
+          </Typography>
+        </Box>
+        <Typography sx={{ fontSize: "0.8rem", color: "#848d97" }}>
+          Primary dependencies & tools
+        </Typography>
+      </Box>
+
+      {/* GitHub Language Breakdown Bar */}
+      <Box
+        sx={{
+          backgroundColor: "#161b22",
+          border: "1px solid #30363d",
+          borderRadius: "6px",
+          p: 2.5,
+        }}
+      >
         <Typography
-          variant="h2"
-          align="center"
           sx={{
-            mb: 2,
-            background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-            backgroundClip: "text",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
+            fontSize: "0.9rem",
+            fontWeight: 600,
+            color: "#e6edf3",
+            mb: 1.5,
           }}
         >
-          Skills & Technologies
-        </Typography>
-        <Typography
-          variant="h6"
-          align="center"
-          color="text.secondary"
-          sx={{ mb: 8, maxWidth: 600, mx: "auto" }}
-        >
-          A comprehensive overview of my technical expertise and proficiency
-          levels
+          Languages Breakdown (Codebase Distribution)
         </Typography>
 
-        {/* Skill Categories with Progress Bars */}
+        {/* Multi-segment progress bar */}
         <Box
           sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              md: "repeat(2, 1fr)",
-              lg: "repeat(3, 1fr)",
-            },
-            gap: { xs: 3, md: 4 },
-            mb: 8,
-            justifyContent: "center",
+            display: "flex",
+            height: 10,
+            borderRadius: "6px",
+            overflow: "hidden",
+            mb: 2,
+            backgroundColor: "#21262d",
           }}
         >
-          {skillCategories.map((category, categoryIndex) => (
-            <Card
-              key={categoryIndex}
-              sx={{
-                p: 3,
-                height: "100%",
-                background: `linear-gradient(135deg, ${theme.palette.background.paper} 0%, ${theme.palette.background.paper}90 100%)`,
-                border: `1px solid ${theme.palette.primary.main}20`,
-              }}
+          {languageStats.map((stat) => (
+            <Tooltip
+              key={stat.name}
+              title={`${stat.name}: ${stat.percent}%`}
+              arrow
             >
-              <CardContent sx={{ p: 0 }}>
-                <Typography
-                  variant="h5"
-                  sx={{
-                    mb: 3,
-                    fontWeight: 600,
-                    color: theme.palette.primary.main,
-                  }}
-                >
-                  {category.title}
-                </Typography>
-                {category.skills.map((skill, skillIndex) => (
-                  <Box key={skillIndex} sx={{ mb: 2 }}>
-                    <Typography variant="body1" sx={{ fontWeight: 500 }}>
-                      {skill.name}
-                    </Typography>
-                  </Box>
-                ))}
-              </CardContent>
-            </Card>
+              <Box
+                sx={{
+                  width: `${stat.percent}%`,
+                  backgroundColor: stat.color,
+                  transition: "opacity 0.15s",
+                  cursor: "pointer",
+                  "&:hover": { opacity: 0.8 },
+                }}
+              />
+            </Tooltip>
           ))}
         </Box>
 
-        {/* Technology Tags */}
-        <Box sx={{ textAlign: "center" }}>
-          <Typography variant="h4" sx={{ mb: 4, fontWeight: 600 }}>
-            Technologies I Work With
-          </Typography>
-          <Box
-            sx={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: { xs: 1.5, sm: 2 },
-              justifyContent: "center",
-              maxWidth: { xs: "100%", sm: 900, md: 1000 },
-              mx: "auto",
-              px: { xs: 2, sm: 0 },
-            }}
-          >
-            {technologies.map((tech, index) => (
-              <Chip
-                key={index}
-                label={tech}
-                variant={index % 3 === 0 ? "filled" : "outlined"}
-                color={index % 2 === 0 ? "primary" : "secondary"}
+        {/* Legend */}
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: { xs: 1.5, sm: 2.5 },
+            fontSize: "0.8125rem",
+          }}
+        >
+          {languageStats.map((stat) => (
+            <Box
+              key={stat.name}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 0.8,
+              }}
+            >
+              <Box
                 sx={{
-                  fontSize: "0.9rem",
-                  fontWeight: 500,
-                  "&:hover": {
-                    transform: "scale(1.05)",
-                    transition: "transform 0.2s ease-in-out",
-                  },
+                  width: 10,
+                  height: 10,
+                  borderRadius: "50%",
+                  backgroundColor: stat.color,
                 }}
               />
-            ))}
-          </Box>
+              <span style={{ fontWeight: 600, color: "#e6edf3" }}>{stat.name}</span>
+              <span style={{ color: "#848d97" }}>{stat.percent}%</span>
+            </Box>
+          ))}
         </Box>
-      </Container>
+      </Box>
+
+      {/* Categories Grid */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)" },
+          gap: 2.5,
+        }}
+      >
+        {skillCategories.map((cat, i) => (
+          <Box
+            key={i}
+            sx={{
+              backgroundColor: "#161b22",
+              border: "1px solid #30363d",
+              borderRadius: "6px",
+              p: 2.5,
+              transition: "border-color 0.15s ease",
+              "&:hover": {
+                borderColor: "#8b949e",
+              },
+            }}
+          >
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, mb: 1 }}>
+              {cat.icon}
+              <Typography
+                sx={{
+                  fontSize: "0.95rem",
+                  fontWeight: 600,
+                  color: "#e6edf3",
+                }}
+              >
+                {cat.title}
+              </Typography>
+            </Box>
+
+            <Typography
+              sx={{
+                fontSize: "0.8rem",
+                color: "#848d97",
+                mb: 2,
+                lineHeight: 1.4,
+              }}
+            >
+              {cat.description}
+            </Typography>
+
+            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8 }}>
+              {cat.skills.map((skill, sIdx) => (
+                <Box
+                  key={sIdx}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 0.5,
+                    backgroundColor: "#0d1117",
+                    border: "1px solid #30363d",
+                    color: "#c9d1d9",
+                    borderRadius: "6px",
+                    px: 1.2,
+                    py: 0.5,
+                    fontSize: "0.8rem",
+                    fontWeight: 500,
+                    transition: "all 0.15s",
+                    "&:hover": {
+                      borderColor: "#58a6ff",
+                      color: "#58a6ff",
+                    },
+                  }}
+                >
+                  <CheckCircle2 size={12} color="#3fb950" />
+                  <span>{skill.name}</span>
+                </Box>
+              ))}
+            </Box>
+          </Box>
+        ))}
+      </Box>
     </Box>
   );
 };

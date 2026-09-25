@@ -1,64 +1,178 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  /* GitHub Dark Theme Color Palette (Primer Design System) */
+  --canvas-default: #0d1117;
+  --canvas-subtle: #161b22;
+  --canvas-inset: #010409;
+  --canvas-overlay: #1c2128;
+  --canvas-hover: #21262d;
+  
+  --border-default: #30363d;
+  --border-muted: #21262d;
+  --border-subtle: rgba(240, 246, 252, 0.1);
+  
+  --fg-default: #e6edf3;
+  --fg-muted: #848d97;
+  --fg-subtle: #6e7681;
+  --fg-on-emphasis: #ffffff;
+  
+  --accent-fg: #58a6ff;
+  --accent-emphasis: #1f6feb;
+  --accent-muted: rgba(56, 139, 253, 0.15);
+  --accent-subtle: rgba(56, 139, 253, 0.1);
+  
+  --success-fg: #3fb950;
+  --success-emphasis: #238636;
+  --success-hover: #2ea043;
+  --success-subtle: rgba(46, 160, 67, 0.15);
+  
+  --attention-fg: #d29922;
+  --attention-subtle: rgba(187, 128, 9, 0.15);
+  
+  --danger-fg: #f85149;
+  --done-fg: #a371f7;
+  
+  /* Fonts */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   color-scheme: dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #0a0a0a;
-
-  font-synthesis: none;
+  color: var(--fg-default);
+  background-color: var(--canvas-default);
+  font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-html,
-body {
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
   margin: 0;
   padding: 0;
   min-width: 320px;
   min-height: 100vh;
   width: 100%;
-  background-color: #0a0a0a;
+  background-color: var(--canvas-default);
+  color: var(--fg-default);
   overflow-x: hidden;
+  font-family: var(--font-sans);
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
-  background-color: #0a0a0a;
+  background-color: var(--canvas-default);
 }
 
+/* GitHub style links */
 a {
+  color: var(--accent-fg);
+  text-decoration: none;
   font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+  transition: color 0.15s ease;
 }
+
 a:hover {
-  color: #535bf2;
+  text-decoration: underline;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* Custom Scrollbars like GitHub */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--canvas-inset);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-subtle);
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+::selection {
+  background: rgba(56, 139, 253, 0.3);
+  color: #ffffff;
+}
+
+/* Code styling */
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* GitHub button standard reset */
+.gh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  line-height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background-color: var(--canvas-subtle);
+  color: var(--fg-default);
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: all 0.15s cubic-bezier(0.3, 0, 0.5, 1);
+  user-select: none;
+  text-decoration: none !important;
 }
-button:hover {
-  border-color: #646cff;
+
+.gh-btn:hover {
+  background-color: var(--canvas-hover);
+  border-color: #8b949e;
+  text-decoration: none;
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+
+.gh-btn-primary {
+  background-color: var(--success-emphasis);
+  border-color: rgba(240, 246, 252, 0.1);
+  color: #ffffff;
 }
+
+.gh-btn-primary:hover {
+  background-color: var(--success-hover);
+  border-color: rgba(240, 246, 252, 0.1);
+  color: #ffffff;
+}
+
+.gh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--border-default);
+  background-color: transparent;
+  color: var(--fg-muted);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.6; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.pulse-dot {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+

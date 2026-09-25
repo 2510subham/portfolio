@@ -8,8 +8,15 @@ import {
   Chip,
   useTheme,
   keyframes,
+  Stack,
 } from "@mui/material";
-import { Download, GitHub, LinkedIn, Email } from "@mui/icons-material";
+import {
+  Download,
+  GitHub,
+  LinkedIn,
+  Email,
+  ArrowOutward,
+} from "@mui/icons-material";
 
 const fadeInUp = keyframes`
   from {
@@ -48,10 +55,12 @@ const Hero: React.FC = () => {
     <Box
       id="hero"
       sx={{
-        minHeight: "100vh",
+        minHeight: "96vh",
         display: "flex",
         alignItems: "center",
-        background: `linear-gradient(135deg, ${theme.palette.background.default} 0%, ${theme.palette.background.paper} 100%)`,
+        background: `radial-gradient(circle at 15% 20%, rgba(86, 245, 208, 0.16), transparent 35%),
+          radial-gradient(circle at 90% 10%, rgba(114, 168, 255, 0.2), transparent 38%),
+          linear-gradient(165deg, ${theme.palette.background.default} 0%, ${theme.palette.background.paper} 52%, #0f263f 100%)`,
         position: "relative",
         overflow: "hidden",
       }}
@@ -60,14 +69,11 @@ const Hero: React.FC = () => {
       <Box
         sx={{
           position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
+          inset: 0,
           backgroundImage: `radial-gradient(circle at 20% 50%, ${theme.palette.primary.main}20 0%, transparent 50%),
                            radial-gradient(circle at 80% 20%, ${theme.palette.secondary.main}20 0%, transparent 50%),
                            radial-gradient(circle at 40% 80%, ${theme.palette.primary.main}15 0%, transparent 50%)`,
-          animation: `${float} 6s ease-in-out infinite`,
+          animation: `${float} 8s ease-in-out infinite`,
         }}
       />
 
@@ -89,61 +95,80 @@ const Hero: React.FC = () => {
                 animation: `${fadeInUp} 1s ease-out`,
               }}
             >
-              <Typography
-                variant="h5"
-                color="primary"
-                sx={{ mb: 2, fontWeight: 500 }}
-              >
-                Hello 👋, I'm
-              </Typography>
+              <Chip
+                label="FULL STACK DEVELOPER | 2+ YEARS"
+                sx={{
+                  mb: 3,
+                  color: theme.palette.primary.main,
+                  borderColor: `${theme.palette.primary.main}4d`,
+                  backgroundColor: `${theme.palette.primary.main}12`,
+                  fontWeight: 700,
+                  letterSpacing: "0.06em",
+                }}
+                variant="outlined"
+              />
               <Typography
                 variant="h1"
                 sx={{
                   mb: 2,
-                  background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
+                  background: `linear-gradient(130deg, ${theme.palette.primary.main}, ${theme.palette.info.main}, ${theme.palette.secondary.main})`,
                   backgroundClip: "text",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   fontWeight: 800,
+                  letterSpacing: "-0.03em",
                 }}
               >
                 Subham Agarwal
               </Typography>
               <Typography
-                variant="h3"
-                color="text.secondary"
-                sx={{ mb: 3, fontWeight: 400 }}
+                variant="h4"
+                sx={{
+                  mb: 3,
+                  fontWeight: 700,
+                  color: theme.palette.text.primary,
+                }}
               >
-                Full Stack Developer
+                I build production-ready web apps that ship fast and scale.
               </Typography>
               <Typography
-                variant="h6"
+                variant="body1"
                 color="text.secondary"
-                sx={{ mb: 4, lineHeight: 1.6, maxWidth: 500 }}
+                sx={{
+                  mb: 4,
+                  lineHeight: 1.9,
+                  maxWidth: 620,
+                  fontSize: "1.06rem",
+                }}
               >
-                Passionate about creating exceptional digital experiences with
-                modern technologies. I build scalable web applications and love
-                solving complex problems.
+                I specialize in React, Node.js, TypeScript, and cloud-native
+                workflows. From product UX to backend reliability, I focus on
+                measurable business outcomes: faster delivery, cleaner
+                architecture, and better user retention.
               </Typography>
 
               <Box sx={{ mb: 4, display: "flex", flexWrap: "wrap", gap: 1 }}>
                 <Chip label="React" color="primary" variant="outlined" />
                 <Chip label="TypeScript" color="primary" variant="outlined" />
                 <Chip label="Node.js" color="primary" variant="outlined" />
-                <Chip label="Python" color="primary" variant="outlined" />
+                <Chip label="GraphQL" color="primary" variant="outlined" />
                 <Chip label="Postgres" color="primary" variant="outlined" />
+                <Chip label="Docker" color="primary" variant="outlined" />
               </Box>
 
-              <Box sx={{ display: "flex", gap: 2, mb: 4, flexWrap: "wrap" }}>
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                spacing={2}
+                sx={{ mb: 4 }}
+              >
                 <Button
                   variant="contained"
                   size="large"
                   startIcon={<Download />}
                   sx={{
-                    borderRadius: 3,
+                    borderRadius: 99,
                     px: 4,
                     py: 1.5,
-                    fontSize: "1.1rem",
                     fontWeight: 600,
                   }}
                   href="https://drive.google.com/file/d/1Weqxz8CHCivilnN6XheT8cyV872Di95n/view" // Replace with your actual CV path
@@ -155,17 +180,17 @@ const Hero: React.FC = () => {
                   variant="outlined"
                   size="large"
                   onClick={scrollToContact}
+                  endIcon={<ArrowOutward />}
                   sx={{
-                    borderRadius: 3,
+                    borderRadius: 99,
                     px: 4,
                     py: 1.5,
-                    fontSize: "1.1rem",
                     fontWeight: 600,
                   }}
                 >
-                  Contact Me
+                  Let's Work Together
                 </Button>
-              </Box>
+              </Stack>
 
               <Box sx={{ display: "flex", gap: 2 }}>
                 <Button
@@ -204,16 +229,30 @@ const Hero: React.FC = () => {
                 display: "flex",
                 justifyContent: "center",
                 animation: `${fadeInUp} 1s ease-out 0.3s both`,
+                position: "relative",
               }}
             >
+              <Box
+                sx={{
+                  position: "absolute",
+                  width: { xs: 260, md: 370 },
+                  height: { xs: 260, md: 370 },
+                  borderRadius: "32px",
+                  transform: "rotate(-7deg)",
+                  background: `linear-gradient(145deg, ${theme.palette.primary.main}35, ${theme.palette.secondary.main}35)`,
+                  filter: "blur(0.5px)",
+                }}
+              />
               <Avatar
                 src="/screenshot.jpg" // Replace with your actual photo
                 alt="Subham Agarwal"
                 sx={{
                   width: { xs: 250, md: 350 },
                   height: { xs: 250, md: 350 },
-                  boxShadow: `0 20px 60px ${theme.palette.primary.main}30`,
-                  border: `4px solid ${theme.palette.primary.main}40`,
+                  boxShadow: `0 28px 70px ${theme.palette.primary.main}30`,
+                  border: `4px solid ${theme.palette.primary.main}60`,
+                  borderRadius: "30px",
+                  position: "relative",
                   animation: `${float} 3s ease-in-out infinite`,
                 }}
               />
