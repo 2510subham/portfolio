@@ -264,7 +264,7 @@ export const GitHubHeader: React.FC<GitHubHeaderProps> = ({
           {/* GitHub Profile Avatar in Header */}
           <Box
             component="img"
-            src="/screenshot.jpg"
+            src="/new_photo.jpeg"
             alt="Subham Agarwal"
             onClick={() => onTabChange("overview")}
             sx={{

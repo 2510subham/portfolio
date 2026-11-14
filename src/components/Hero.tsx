@@ -244,7 +244,7 @@ const Hero: React.FC = () => {
                 }}
               />
               <Avatar
-                src="/screenshot.jpg" // Replace with your actual photo
+                src="/new_photo.jpeg"
                 alt="Subham Agarwal"
                 sx={{
                   width: { xs: 250, md: 350 },

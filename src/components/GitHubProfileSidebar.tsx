@@ -57,7 +57,7 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
         <Box sx={{ position: "relative" }}>
           <Box
             component="img"
-            src="/screenshot.jpg"
+            src="/new_photo.jpeg"
             alt="Subham Agarwal"
             sx={{
               width: { xs: 80, sm: 110, md: 240 },
@@ -70,7 +70,7 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
             }}
           />
           {/* Status Badge attached to Avatar bottom-right */}
-          <Tooltip title="Status: Open to Software Engineer opportunities" arrow>
+          <Tooltip title="SDE 1 @ Cozeva" arrow>
             <Box
               sx={{
                 position: "absolute",
@@ -121,7 +121,7 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
               mt: 0.3,
             }}
           >
-            Software Engineer · Full Stack
+            SDE 1 · Full Stack
           </Typography>
           <Box
             sx={{
@@ -162,7 +162,7 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
           fontWeight: 400,
         }}
       >
-        Software Engineer. Building reliable full-stack applications, distributed APIs & data systems with TypeScript, Python, SQL, React, and Node.js.
+        SDE 1 @ Cozeva. Developing high-performance data systems, distributed APIs & backend solutions with Python, SQL, TypeScript, React, and Node.js.
       </Typography>
 
       {/* Action Buttons */}
@@ -223,7 +223,9 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
           <Building size={16} color="#848d97" />
-          <span>Full-time Software Engineer</span>
+          <span>
+            SDE 1 at <strong style={{ color: "#e6edf3" }}>Cozeva</strong>
+          </span>
         </Box>
 
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>

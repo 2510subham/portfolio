@@ -20,17 +20,18 @@ export const ReadmeWidget: React.FC = () => {
 \`\`\`json
 {
   "name": "Subham Agarwal",
-  "role": "Full Stack Software Engineer",
-  "role_focus": "Enterprise Web & Cloud",
+  "role": "SDE 1",
+  "company": "Cozeva",
+  "role_focus": "Data Systems & Enterprise Engineering",
   "location": "Kolkata, WB, India",
   "experience": "2+ Years",
-  "languages": ["TypeScript", "JavaScript", "Python", "SQL (PostgreSQL / MySQL)"],
-  "core_stack": ["React", "TypeScript", "Python", "SQL", "Node.js", "Express", "PostgreSQL", "MongoDB"],
-  "status": "Available for Full-Time Software Engineering Roles"
+  "languages": ["Python", "SQL (PostgreSQL / MySQL)", "TypeScript", "JavaScript"],
+  "core_stack": ["Python", "SQL", "React", "TypeScript", "Node.js", "Express", "PostgreSQL", "MongoDB"],
+  "status": "SDE 1 @ Cozeva (joined Nov 1, 2026)"
 }
 \`\`\`
 
-- 🔭 Currently building scalable enterprise web applications & RAG-grounded AI tools
+- 🔭 SDE 1 at **Cozeva** (since Nov 1, 2026), focusing on Python & SQL data systems
 - ⚡ Deep focus on clean code, performance bottlenecks & business value
 - 🌱 Exploring distributed systems, vector embeddings & event-driven microservices
 - 📫 Reach me at: subhamagarwal400@gmail.com
@@ -173,10 +174,10 @@ export const ReadmeWidget: React.FC = () => {
               <span style={{ color: "#d2a8ff" }}>~</span>$ whoami
             </Box>
             <Box sx={{ color: "#e6edf3", pl: 1 }}>
-              &gt; Subham Agarwal — Full Stack Engineer (2+ years)
+              &gt; Subham Agarwal — SDE 1 @ Cozeva
             </Box>
             <Box sx={{ color: "#848d97", pl: 1, fontSize: "0.78rem" }}>
-              &gt; Core Languages: TypeScript, Python, SQL, JavaScript
+              &gt; Core Focus: Python, SQL, TypeScript, React, Distributed Systems
             </Box>
             <Box sx={{ color: "#7ee787", mt: 1 }}>
               <span style={{ color: "#79c0ff" }}>subham@dev</span>:
@@ -200,7 +201,7 @@ export const ReadmeWidget: React.FC = () => {
             <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
               <Box component="span" sx={{ color: "#58a6ff", mt: "2px" }}>🔭</Box>
               <Typography sx={{ fontSize: "0.875rem", color: "#e6edf3" }}>
-                <strong>Currently working on:</strong> Production-grade RAG architectures with <strong>Chatlytic AI</strong> and full-stack enterprise web applications.
+                <strong>Currently working at:</strong> SDE 1 at <strong>Cozeva</strong> (joined Nov 1, 2026), building robust data solutions with Python and SQL.
               </Typography>
             </Box>
 

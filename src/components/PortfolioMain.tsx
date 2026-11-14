@@ -54,7 +54,7 @@ export const PortfolioMain: React.FC = () => {
       id: "experience",
       label: "Releases",
       icon: <Tag size={16} />,
-      count: "4",
+      count: "5",
     },
     {
       id: "skills",

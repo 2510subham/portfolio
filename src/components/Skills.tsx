@@ -55,11 +55,11 @@ const skillCategories: SkillCategory[] = [
     icon: <Server size={18} color="#3fb950" />,
     description: "API microservices, asynchronous runtimes, real-time channels & ETL",
     skills: [
+      { name: "Python" },
       { name: "Node.js" },
       { name: "Express.js" },
       { name: "GraphQL" },
       { name: "RESTful APIs" },
-      { name: "Python" },
       { name: "Socket.io" },
       { name: "MQTT Broker" },
       { name: "JWT & Auth" },

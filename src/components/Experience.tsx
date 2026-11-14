@@ -30,11 +30,29 @@ interface ReleaseItem {
 
 const releases: ReleaseItem[] = [
   {
-    version: "v2.0.0",
+    version: "v3.0.0",
     isLatest: true,
+    role: "SDE 1",
+    company: "Cozeva",
+    period: "Nov 1, 2026 - Present",
+    location: "Kolkata, India",
+    commitHash: "c07e1fa",
+    description:
+      "Working as an SDE 1, developing high-performance data systems, automated workflows, and backend solutions using Python and SQL.",
+    highlights: [
+      "Joined Cozeva on November 1, 2026 as an SDE 1.",
+      "Developing and optimizing backend data processing pipelines, automation scripts, and business logic with Python.",
+      "Writing efficient SQL queries, data models, and database procedures for reliable data analytics.",
+      "Collaborating with engineering pods to maintain high code quality, system stability, and scalable data operations.",
+    ],
+    technologies: ["Python", "SQL"],
+    type: "work",
+  },
+  {
+    version: "v2.0.0",
     role: "Software Engineer",
     company: "Nrxen",
-    period: "Feb 2024 - Present",
+    period: "Feb 2024 - Oct 2026",
     location: "Kolkata, India",
     commitHash: "4f9e12a",
     description:
@@ -131,7 +149,7 @@ export const Experience: React.FC = () => {
           }}
         >
           <GitCommit size={14} color="#3fb950" />
-          <span>4 Releases Published</span>
+          <span>5 Releases Published</span>
         </Box>
       </Box>
 
