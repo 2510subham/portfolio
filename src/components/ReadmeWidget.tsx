@@ -21,10 +21,11 @@ export const ReadmeWidget: React.FC = () => {
 {
   "name": "Subham Agarwal",
   "role": "Full Stack Software Engineer",
-  "company": "Nrxen",
+  "role_focus": "Enterprise Web & Cloud",
   "location": "Kolkata, WB, India",
   "experience": "2+ Years",
-  "core_stack": ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "MongoDB"],
+  "languages": ["TypeScript", "JavaScript", "Python", "SQL (PostgreSQL / MySQL)"],
+  "core_stack": ["React", "TypeScript", "Python", "SQL", "Node.js", "Express", "PostgreSQL", "MongoDB"],
   "status": "Available for Full-Time Software Engineering Roles"
 }
 \`\`\`
@@ -174,6 +175,9 @@ export const ReadmeWidget: React.FC = () => {
             <Box sx={{ color: "#e6edf3", pl: 1 }}>
               &gt; Subham Agarwal — Full Stack Engineer (2+ years)
             </Box>
+            <Box sx={{ color: "#848d97", pl: 1, fontSize: "0.78rem" }}>
+              &gt; Core Languages: TypeScript, Python, SQL, JavaScript
+            </Box>
             <Box sx={{ color: "#7ee787", mt: 1 }}>
               <span style={{ color: "#79c0ff" }}>subham@dev</span>:
               <span style={{ color: "#d2a8ff" }}>~</span>$ cat mission.txt
@@ -196,7 +200,7 @@ export const ReadmeWidget: React.FC = () => {
             <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
               <Box component="span" sx={{ color: "#58a6ff", mt: "2px" }}>🔭</Box>
               <Typography sx={{ fontSize: "0.875rem", color: "#e6edf3" }}>
-                <strong>Currently working on:</strong> Production-grade RAG architectures with <strong>Chatlytic AI</strong> and full-stack enterprise applications at <strong>Nrxen</strong>.
+                <strong>Currently working on:</strong> Production-grade RAG architectures with <strong>Chatlytic AI</strong> and full-stack enterprise web applications.
               </Typography>
             </Box>
 
@@ -210,7 +214,7 @@ export const ReadmeWidget: React.FC = () => {
             <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
               <Box component="span" sx={{ color: "#d29922", mt: "2px" }}>💬</Box>
               <Typography sx={{ fontSize: "0.875rem", color: "#e6edf3" }}>
-                <strong>Ask me about:</strong> React state management (Redux/Zustand), Node.js async pipelines, PostgreSQL schema indexing, and REST/GraphQL API design.
+                <strong>Ask me about:</strong> Python scripts & automation, SQL query optimization & relational schema design (PostgreSQL/MySQL), React state management, and Node.js async pipelines.
               </Typography>
             </Box>
 

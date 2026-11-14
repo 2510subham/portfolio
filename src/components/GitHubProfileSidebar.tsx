@@ -112,6 +112,17 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
           >
             Subham Agarwal
           </Typography>
+          <Typography
+            component="p"
+            sx={{
+              fontSize: "0.85rem",
+              color: "#58a6ff",
+              fontWeight: 500,
+              mt: 0.3,
+            }}
+          >
+            Software Engineer · Full Stack
+          </Typography>
           <Box
             sx={{
               display: "flex",
@@ -151,7 +162,7 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
           fontWeight: 400,
         }}
       >
-        Software Engineer @ <strong>Nrxen</strong>. Crafting reliable web applications, distributed APIs & real-time architectures with React, Node.js, and TypeScript.
+        Software Engineer. Building reliable full-stack applications, distributed APIs & data systems with TypeScript, Python, SQL, React, and Node.js.
       </Typography>
 
       {/* Action Buttons */}
@@ -212,7 +223,7 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
           <Building size={16} color="#848d97" />
-          <span>Nrxen (Full-time)</span>
+          <span>Full-time Software Engineer</span>
         </Box>
 
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
@@ -266,7 +277,7 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
           <Code size={16} color="#848d97" />
           <a
-            href="https://leetcode.com/u/AgrwalSubham25102001/"
+            href="https://leetcode.com/u/AgrwalSubham/"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "#58a6ff" }}
@@ -285,6 +296,65 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
           >
             github.com/2510subham
           </a>
+        </Box>
+      </Box>
+
+      {/* Languages & Core Stack */}
+      <Box
+        sx={{
+          pt: 2,
+          borderTop: "1px solid #21262d",
+        }}
+      >
+        <Typography
+          sx={{
+            fontSize: "0.875rem",
+            fontWeight: 600,
+            color: "#e6edf3",
+            mb: 1.2,
+          }}
+        >
+          Languages & Stack
+        </Typography>
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8 }}>
+          {[
+            { name: "TypeScript", color: "#3178c6" },
+            { name: "Python", color: "#3572A5" },
+            { name: "SQL", color: "#e38c00" },
+            { name: "JavaScript", color: "#f1e05a" },
+            { name: "React", color: "#58a6ff" },
+            { name: "Node.js", color: "#3fb950" },
+            { name: "PostgreSQL", color: "#336791" },
+          ].map((item) => (
+            <Box
+              key={item.name}
+              sx={{
+                fontSize: "0.74rem",
+                color: "#e6edf3",
+                backgroundColor: "#161b22",
+                border: "1px solid #30363d",
+                borderRadius: "16px",
+                px: 1.1,
+                py: 0.35,
+                fontWeight: 500,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 0.6,
+                transition: "border-color 0.15s ease",
+                "&:hover": { borderColor: "#58a6ff" },
+              }}
+            >
+              <Box
+                sx={{
+                  width: 7,
+                  height: 7,
+                  borderRadius: "50%",
+                  backgroundColor: item.color,
+                }}
+              />
+              <span>{item.name}</span>
+            </Box>
+          ))}
         </Box>
       </Box>
 
@@ -410,22 +480,6 @@ export const GitHubProfileSidebar: React.FC<GitHubProfileSidebarProps> = ({
           Affiliations
         </Typography>
         <Box sx={{ display: "flex", gap: 1 }}>
-          <Tooltip title="Nrxen Technologies (Software Engineer)">
-            <Box
-              sx={{
-                border: "1px solid #30363d",
-                borderRadius: "6px",
-                px: 1.2,
-                py: 0.6,
-                backgroundColor: "#161b22",
-                fontSize: "0.78rem",
-                color: "#e6edf3",
-                fontWeight: 500,
-              }}
-            >
-              🏢 Nrxen
-            </Box>
-          </Tooltip>
           <Tooltip title="Omdayal Group (B.Tech Computer Science, 8.97 CGPA)">
             <Box
               sx={{

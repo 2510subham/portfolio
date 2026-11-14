@@ -20,11 +20,11 @@ interface LanguageStat {
 }
 
 const languageStats: LanguageStat[] = [
-  { name: "TypeScript", percent: 46.5, color: "#3178c6" },
-  { name: "JavaScript", percent: 28.2, color: "#f1e05a" },
-  { name: "Python", percent: 12.4, color: "#3572A5" },
-  { name: "HTML & CSS", percent: 8.1, color: "#e34c26" },
-  { name: "Shell & Dockerfile", percent: 4.8, color: "#89e051" },
+  { name: "TypeScript", percent: 36.5, color: "#3178c6" },
+  { name: "JavaScript", percent: 24.2, color: "#f1e05a" },
+  { name: "Python", percent: 18.5, color: "#3572A5" },
+  { name: "SQL (PostgreSQL / MySQL)", percent: 14.8, color: "#e38c00" },
+  { name: "HTML & CSS", percent: 6.0, color: "#e34c26" },
 ];
 
 interface SkillCategory {
@@ -70,6 +70,7 @@ const skillCategories: SkillCategory[] = [
     icon: <Database size={18} color="#f0883e" />,
     description: "Relational modeling, vector search, distributed caching & ORM indexing",
     skills: [
+      { name: "SQL (PostgreSQL & MySQL)" },
       { name: "PostgreSQL" },
       { name: "MongoDB" },
       { name: "Redis (Caching)" },

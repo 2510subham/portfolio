@@ -427,7 +427,7 @@ export const Contact: React.FC = () => {
               </a>
 
               <a
-                href="https://leetcode.com/u/AgrwalSubham25102001/"
+                href="https://leetcode.com/u/AgrwalSubham/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="gh-btn"
