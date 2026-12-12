@@ -204,7 +204,7 @@ const Hero: React.FC = () => {
                 </Button>
                 <Button
                   startIcon={<LinkedIn />}
-                  href="https://www.linkedin.com/in/subham-agarwal-7553651a1/"
+                  href="https://www.linkedin.com/in/subham-a-7553651a1/"
                   target="_blank"
                   color="inherit"
                   sx={{ fontWeight: 600 }}

@@ -413,7 +413,7 @@ export const Contact: React.FC = () => {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/subham-agarwal-7553651a1/"
+                href="https://www.linkedin.com/in/subham-a-7553651a1/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="gh-btn"

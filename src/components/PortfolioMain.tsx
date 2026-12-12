@@ -277,7 +277,7 @@ export const PortfolioMain: React.FC = () => {
               <a href="https://github.com/2510subham" target="_blank" rel="noopener noreferrer" style={{ color: "#58a6ff" }}>
                 GitHub Profile
               </a>
-              <a href="https://www.linkedin.com/in/subham-agarwal-7553651a1/" target="_blank" rel="noopener noreferrer" style={{ color: "#58a6ff" }}>
+              <a href="https://www.linkedin.com/in/subham-a-7553651a1/" target="_blank" rel="noopener noreferrer" style={{ color: "#58a6ff" }}>
                 LinkedIn
               </a>
               <a href="https://leetcode.com/u/AgrwalSubham/" target="_blank" rel="noopener noreferrer" style={{ color: "#58a6ff" }}>
